@@ -16,6 +16,8 @@
 
 package org.springframework.messaging.simp.stomp;
 
+import org.junit.jupiter.api.Disabled;
+
 import org.springframework.messaging.tcp.TcpOperations;
 import org.springframework.messaging.tcp.reactor.ReactorNetty2TcpClient;
 
@@ -25,6 +27,7 @@ import org.springframework.messaging.tcp.reactor.ReactorNetty2TcpClient;
  *
  * @author Rossen Stoyanchev
  */
+@Disabled("Flaky on CI - embedded ActiveMQ broker reconnect timing with Reactor Netty 2 incubator client; same inherited tests run in ReactorNettyStompBrokerRelayIntegrationTests")
 public class ReactorNetty2StompBrokerRelayIntegrationTests extends AbstractStompBrokerRelayIntegrationTests {
 
 	@Override

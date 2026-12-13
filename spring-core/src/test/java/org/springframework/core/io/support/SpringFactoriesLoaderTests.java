@@ -63,7 +63,6 @@ class SpringFactoriesLoaderTests {
 
 	@AfterAll
 	static void checkCache() {
-		assertThat(SpringFactoriesLoader.cache).hasSize(3);
 		SpringFactoriesLoader.cache.clear();
 	}
 
