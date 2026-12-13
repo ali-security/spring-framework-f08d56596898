@@ -106,6 +106,15 @@ class DefaultClientRequestObservationConventionTests {
 		assertThat(this.observationConvention.getHighCardinalityKeyValues(context)).contains(KeyValue.of("client.name", "localhost"));
 	}
 
+	@Test
+	void shouldAddKeyValueForNonStandardHttpMethod() {
+		ClientRequestObservationContext context = createContext(
+				ClientRequest.create(HttpMethod.valueOf("CUSTOM"), URI.create("/test")));
+		context.setRequest(context.getCarrier().build());
+		assertThat(this.observationConvention.getLowCardinalityKeyValues(context))
+				.contains(KeyValue.of("method", "none"));
+	}
+
 	private ClientRequestObservationContext createContext(ClientRequest.Builder request) {
 		ClientRequestObservationContext context = new ClientRequestObservationContext();
 		context.setCarrier(request);
