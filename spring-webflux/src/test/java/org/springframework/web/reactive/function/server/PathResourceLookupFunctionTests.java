@@ -126,6 +126,32 @@ public class PathResourceLookupFunctionTests {
 				.verify();
 	}
 
+	@ParameterizedTest
+	@ValueSource(strings = {
+			"WEB-INF/web.xml",
+			"web-inf/web.xml",
+			"Web-Inf/web.xml",
+			"META-INF/MANIFEST.MF",
+			"meta-inf/manifest.mf",
+			"Meta-Inf/MANIFEST.MF",
+			"%77eb-inf/web.xml",
+			"%6Deta-inf/manifest.mf"
+	})
+	public void protectedDirectoryIsRejectedInAnyCase(String path) throws Exception {
+		// Use mock location: i.e. we're only testing upfront validations...
+		Resource location = mock(Resource.class);
+		given(location.createRelative(any())).willThrow(new AssertionError("Resource should not be resolved"));
+
+		PathResourceLookupFunction function = new PathResourceLookupFunction("/resources/**", location);
+		MockServerHttpRequest mockRequest = MockServerHttpRequest.method(
+				HttpMethod.GET, URI.create("https://localhost/resources/" + path)).build();
+		ServerRequest request = new DefaultServerRequest(MockServerWebExchange.from(mockRequest), Collections.emptyList());
+		Mono<Resource> result = function.apply(request);
+		StepVerifier.create(result)
+				.expectComplete()
+				.verify();
+	}
+
 	@Test
 	public void doubleEncodedPathIsNormalizedWithinLocation() throws Exception {
 		ClassPathResource location = new ClassPathResource("org/springframework/web/reactive/function/server/");
